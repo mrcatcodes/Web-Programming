@@ -1,0 +1,49 @@
+<html>
+  <head>
+    <title>Demo</title>
+    <script>
+      function DoSomething() {
+        //debugger;
+        var refToTxtName = document.getElementById("txtName");
+        //console.log("Welcome to " + refToTxtName.value);
+        var refToMyDiv1 = document.getElementById("myDiv1");
+        var refToMyDiv2 = document.getElementById("myDiv2");
+
+        if (refToTxtName.value == "") {
+          refToMyDiv2.innerText = "";
+          refToMyDiv1.innerText = "Name is compulsory!";
+        } else {
+          refToMyDiv1.innerText = "";
+          refToMyDiv2.innerText = "Welcome to " + refToTxtName.value;
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <input
+      type="text"
+      id="txtName"
+      name="fname"
+      value=""
+      style=""
+      class=""
+      required="required"
+      placeholder="Enter your name"
+    />
+
+    <hr />
+    <div id="myDiv1" style="color: red"></div>
+    <hr />
+    <div id="myDiv2" style="background-color: aquamarine"></div>
+    <hr />
+    <input type="button" id="btn" value="Click Me" onclick="DoSomething()" />
+
+    <!-- <script>
+      function DoSomething() {
+        debugger;
+        var refToTxtName = document.getElementById("txtName");
+        refToTxtName.value = "ABCD";
+      }
+    </script> -->
+  </body>
+</html>

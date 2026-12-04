@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <button onclick="GetMyLocation()">Track me</button>
+    <script>
+      function GetMyLocation() {
+        navigator.geolocation.getCurrentPosition(F1, F2);
+      }
+
+      function F1(result) {
+        var url = `https://latlong.net/c/?lat=${result.coords.latitude}&long=${result.coords.longitude}`;
+
+        window.location.href = url;
+      }
+      function F2(error) {
+        console.log("Something went wrong!");
+      }
+    </script>
+  </body>
+</html>

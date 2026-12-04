@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas
+      id="myCanvas"
+      style="height: 100%; width: 100%; background-color: pink"
+      >Your browser does not support HTML 5. Pls upgrade.</canvas
+    >
+    <hr />
+    <button onclick="Draw()">Click Me</button>
+    <script>
+      var x1 = 0;
+      var y1 = 0;
+      var x2 = 0;
+      var y2 = 0;
+
+      function Draw() {
+        setInterval(KeepDrawing, 20);
+        console.log()
+      }
+      function KeepDrawing() 
+      {
+        var refTomyCanvas = document.getElementById("myCanvas");
+        var refToDrawingContext = refTomyCanvas.getContext("2d");
+        refToDrawingContext.moveTo(x1, y1);
+        x2 = x1 + 2;
+        y2 = Math.floor(Math.random() * 100);
+        refToDrawingContext.lineTo(x2, y2);
+        refToDrawingContext.stroke();
+        x1 = x2;
+        y1 = y2;
+      }
+    </script>
+  </body>
+</html>

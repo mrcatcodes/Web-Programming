@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <img id="myCar" src="car.png" />
+
+    <hr />
+    <input type="button" onclick="DoSomethingElse()" value="Click Me" />
+
+    <div id="msg" style="background-color: goldenrod; opacity: 0">
+      Do you have insurance?
+    </div>
+    <script>
+      var refTomyCar = document.getElementById("myCar");
+      var leftCounter = 0;
+      function DoSomethingElse() {
+        var refTomyCar = document.getElementById("myCar");
+        leftCounter = leftCounter + 10;
+
+        console.log(leftCounter);
+        refTomyCar.style.marginLeft = leftCounter + "px";
+
+        if (leftCounter > 100) {
+          refTomyCar.style.transform = "rotate(45deg)";
+          var refTomsgDiv = document.getElementById("msg");
+          refTomsgDiv.style.opacity = 1;
+        }
+      }
+    </script>
+  </body>
+</html>

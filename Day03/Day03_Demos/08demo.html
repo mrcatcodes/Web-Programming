@@ -1,0 +1,56 @@
+<html>
+  <head>
+    <title>Demo</title>
+    <style>
+      .errorStyle {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <table style="width: 400px">
+        <tr>
+          <td>Name</td>
+          <td>
+            <input type="text" id="txtName" />
+          </td>
+          <td>
+            <div id="divForTxtNameError" class="errorStyle"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Address</td>
+          <td>
+            <input type="text" id="txtAddress" />
+          </td>
+          <td>
+            <div id="divForTxtAddressError" class="errorStyle"></div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <input
+              type="button"
+              id="btnSubmit"
+              value="Click Me"
+              onclick="DoSomething()"
+            />
+          </td>
+        </tr>
+      </table>
+    </center>
+    <!-- <script src="validation.js"></script> -->
+    <script src="validation.min.js"></script>
+    <script>
+      function DoSomething() {
+        ValidateForEmpty("txtName", "divForTxtNameError", "Name is required.");
+        ValidateForEmpty(
+          "txtAddress",
+          "divForTxtAddressError",
+          "Address is required.",
+        );
+      }
+    </script>
+  </body>
+</html>

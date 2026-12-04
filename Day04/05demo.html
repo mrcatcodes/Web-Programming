@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="adHolder"></div>
+
+    <script>
+      var flag = true;
+      function ShowAd() {
+        var refToadHolder = document.getElementById("adHolder");
+        var contents = ``;
+        if (flag) {
+          contents = `<a href="https://sunbeaminfo.in/" target="_blank" id="adweburl">
+                    <img src="02.png" style="height: 200px; width: 200px" id="adImage" />
+                </a>`;
+          flag = false;
+        } else {
+          contents = `<a target="_blank" href="https://know-it.co.in/" id="adweburl">
+                    <img src="01.png" style="height: 200px; width: 200px" id="adImage" />
+                </a>`;
+          flag = true;
+        }
+        refToadHolder.innerHTML = contents;
+      }
+
+      setInterval(ShowAd, 1000);
+    </script>
+  </body>
+</html>

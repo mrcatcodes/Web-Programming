@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="myDiv"></div>
+
+    <script>
+      var helper = new XMLHttpRequest();
+      helper.onreadystatechange = () => {
+        if (helper.readyState == 4 && helper.status == 200) {
+          var replyFromServer = JSON.parse(helper.responseText);
+          var allProducts = replyFromServer.products;
+          var refTomyDiv = document.getElementById("myDiv");
+
+          for (i = 0; i < allProducts.length; i++) {
+            var product = allProducts[i];
+
+            var productUI = `<div>
+                              <h2>${product.title}</h2>
+                              <h4>${product.price}</h4>
+                              <img src="${product.thumbnail}" height="200px" width="200px">
+                              <hr/>
+                            </div>`;
+            refTomyDiv.innerHTML = refTomyDiv.innerHTML + productUI;
+          }
+        }
+      };
+      helper.open("GET", "https://dummyjson.com/products");
+      helper.send();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      style="height: 300px; width: 300px; background-color: aquamarine"
+      id="myDiv"
+    ></div>
+    <hr />
+    <input type="button" id="btn" value="Click Me" onclick="DoSomething()" />
+    <hr />
+    <script>
+      //   var details = "abc" + "pqr";
+      // var details = 'abc' + 'pqr';
+      //   var details = `abc` + `pqr`;
+      //   console.log(details);
+
+      function DoSomething() {
+        var refTomyDiv = document.getElementById("myDiv");
+        var companyName = "KnowIT123";
+
+        //concat using back tick `` is ECMA 6 feature i.e. year 2015 known as template literal
+        var content = `<input type="text" value="${companyName}" />`;
+
+        // var content = '<input type="text" value="' + companyName + '" />';
+        //var content = '<input type="text" value="KnowIT" />';
+
+        refTomyDiv.innerHTML = content;
+      }
+    </script>
+    <script>
+      //1. Literal Syntax
+
+      var person1 = {
+        No: 1,
+        Name: "Test",
+        IsWorking: true,
+        Hobbies: ["Reading", "Writing"],
+        Skills: undefined,
+        Print: function () {
+          console.log(
+            `No is ${this.No}, Name is ${this.Name},isWorking: ${this.IsWorking}, Skills : ${this.Skills}`,
+          );
+
+          console.log("Hobbies: ");
+
+          for (var index = 0; index < this.Hobbies.length; index++) {
+            console.log(` -- ${this.Hobbies[index]}`);
+          }
+        },
+      };
+
+      //   person1.Print();
+      //   person1.Name = "Virat";
+      //   person1.No = 10;
+
+      //   person1.Print();
+
+      //   var person2 = person1;
+      //   var person2 = { ...person1 };
+      //   console.log(person1.Name);
+      //   console.log(person2.Name);
+      //   person2.Name = "ABCD";
+      //   console.log(person1.Name);
+      //   console.log(person2.Name);
+
+      //   var person2 = { ...person1 }; // ... is ECMA 6 Content i.e. year 2015 known as Spread Operator - used to make copy of object
+
+      //   person2.Name = "ABCD";
+      //   person2.Address = "Pune";
+      //   delete person2.Hobbies;
+
+      //   console.log(person2);
+
+      //   var employee1 = { Name: "XYZ" };
+      //   employee1.__proto__ = person1; //inheritance is setting prototype
+
+      //   employee1.Print();
+
+      //   console.log(employee1.Name);
+      //   employee1.Name = "XYZ";
+
+      //   console.log(person1.Name);
+      //   console.log(employee1.Name);
+
+      //-------------------------------------------------------
+      //2. Constructor Function Syntax
+
+        var Person = function (no, name, address) {
+          this.No = no;
+          this.Name = name;
+          this.Address = address;
+
+          this.Print = function () {
+            console.log(this.No + this.Name + this.Address);
+          };
+        };
+
+        var p1 = new Person(10, "sachin", "Pune");
+        var p2 = new Person(20, "virat", "Chennai");
+
+        p1.Print();
+        p2.Print();
+
+      //3. Class Keyword Syntax : feature of ECMA 6 : Year 2015
+
+      class Person {
+        constructor(no, name, address) {
+          this.No = no;
+          this.Name = name;
+          this.Address = address;
+        }
+
+        Print() {
+          console.log(this.No + this.Name + this.Address);
+        }
+      }
+
+      //   var p1 = new Person(10, "sachin", "Pune");
+      //   var p2 = new Person(20, "virat", "Chennai");
+
+      //   p1.Print();
+      //   p2.Print();
+
+      class Employee extends Person {}
+
+      var e1 = new Employee(10, "sachin", "Pune");
+
+      e1.Print();
+    </script>
+  </body>
+</html>

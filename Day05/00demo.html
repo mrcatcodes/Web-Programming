@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="button" value="click me" onclick="Disturb()" />
+    <input type="button" value="Remove / Stop Queue" onclick="RemoveQueue()" />
+    <script>
+      console.log("HI");
+      // var queueNo = setTimeout(DoSomething, 5000);
+      var queueNo = setInterval(DoSomething, 1);
+      console.log(queueNo);
+      console.log("Bye");
+
+      function DoSomething() {
+        console.log("Test");
+      }
+
+      function Disturb() {
+        alert("I am important .. and going to waste time!");
+      }
+
+      function RemoveQueue() {
+        // clearTimeout(queueNo);
+        clearInterval(queueNo);
+      }
+    </script>
+  </body>
+</html>

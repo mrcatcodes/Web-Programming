@@ -1,0 +1,62 @@
+<html>
+  <head>
+    <title>Demo</title>
+    <style>
+      .errorStyle {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <center>
+      <table style="width: 400px">
+        <tr>
+          <td>Name</td>
+          <td>
+            <input type="text" id="txtName" />
+          </td>
+          <td>
+            <div id="divForTxtNameError" class="errorStyle"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>Address</td>
+          <td>
+            <input type="text" id="txtAddress" />
+          </td>
+          <td>
+            <div id="divForTxtAddressError" class="errorStyle"></div>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="3">
+            <input
+              type="button"
+              id="btnSubmit"
+              value="Click Me"
+              onclick="DoSomething()"
+            />
+          </td>
+        </tr>
+      </table>
+    </center>
+    <script>
+      function DoSomething() {
+        ValidateForEmpty();
+      }
+
+      function ValidateForEmpty() {
+        var refTotxtName = document.getElementById("txtName");
+        var refTodivForTxtNameError =
+          document.getElementById("divForTxtNameError");
+
+        if (refTotxtName.value == "") {
+          refTodivForTxtNameError.innerText = "Name is required.";
+        } else {
+          refTodivForTxtNameError.innerText = "";
+          console.log(refTotxtName.value);
+        }
+      }
+    </script>
+  </body>
+</html>

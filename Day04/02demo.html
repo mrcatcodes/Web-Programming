@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      id="myDiv"
+      style="height: 200px; width: 200px; background-color: aqua"
+      onmouseover="DoSomething()"
+      onmouseout="DoSomething()"
+    ></div>
+
+    <hr />
+    <input type="button" onclick="DoSomethingElse()" value="Click Me" />
+
+    <script>
+      var flag = false;
+
+      function DoSomething() {
+        var refTomyDiv = document.getElementById("myDiv");
+        if (flag) {
+          refTomyDiv.style.backgroundColor = "aqua";
+          flag = false;
+        } else {
+          refTomyDiv.style.backgroundColor = "red";
+          flag = true;
+        }
+      }
+
+      var leftCounter = 0;
+      function DoSomethingElse() {
+        var refTomyDiv = document.getElementById("myDiv");
+        leftCounter = leftCounter + 10;
+        refTomyDiv.style.marginLeft = leftCounter + "px";
+      }
+    </script>
+  </body>
+</html>

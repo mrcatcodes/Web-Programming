@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>First Page</h1>
+    Name: <input type="text" id="txtName" />
+    <br />
+    <hr />
+    Address:
+    <input type="text" id="txtAddress" />
+    <br />
+    <hr />
+
+    <button onclick="SaveNMove()">Click And Go TO Next Page</button>
+
+    <script>
+      function SaveNMove() {
+        debugger;
+        var refToTxtName = document.getElementById("txtName");
+        var refToTxtAddress = document.getElementById("txtAddress");
+
+        // sessionStorage.setItem("Name", refToTxtName.value);
+        // sessionStorage.setItem("Address", refToTxtAddress.value);
+
+        localStorage.setItem("Name", refToTxtName.value);
+        localStorage.setItem("Address", refToTxtAddress.value);
+
+        window.location.href = "07demo.html";
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+1. Login to MYSQL
+
+2. Execute queries written in SQLScript.Sql
+
+3. Now, you have DemoDB as database and Emp as table
+    - with sample data
+
+4. Open ConfigFolder - default.json file in notepad / vscode
+
+5. Change the MySQL UserName, Password accordingly.
+
+6. Open Server folder in command prompt.
+
+7. run npm install command
+
+8. run server using :
+
+   node index.js
+
+

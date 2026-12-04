@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      var p1 = {
+        print: function () {
+          console.log(this.x);
+        },
+        x: 10,
+      };
+
+      p1.print();
+
+      var p2 = { x: 200 };
+      var sayHi = p1.print.apply(p2);
+      sayHi();
+      p1.print();
+    </script>
+    <mybutton ng-click="abc"></mybutton>
+  </body>
+</html>

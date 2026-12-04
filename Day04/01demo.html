@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //ECMA 6 Features working in 2015 onwards browsers only!:
+      //To make these features work in older browsers;
+      //ECMA 6 code needs to be converted or rewritten into ECMA 5
+      //Babel.JS is the library to do conversion automatically.
+      //React JS and Angular uses this babel.js internally!
+      //Features:
+      //1. let and const
+
+      //Check Hoisting here
+      //   console.log(v);
+      //   var v = 100;
+
+      //Check Hoisting here
+      //   console.log(v);
+      //   let v = 100;
+
+      //   let counter = 10; //  var counter = 10;
+
+      //   function Print() {
+      //     let counter = 2; // var counter = 2;
+      //     console.log(counter);
+
+      //     if (true) {
+      //       let counter = 66; // var counter = 66;
+      //       console.log(counter);
+      //     }
+      //   }
+
+      //   counter = counter + 100;
+      //   console.log(counter);
+      //   Print();
+
+      //   const sayHi = function () {
+      //     console.log("Hi");
+      //   };
+
+      //   //sayHi = 123;
+
+      //   sayHi();
+
+      //2. Arrow Function
+
+      //   function SayHi(name) {
+      //     console.log("Hi " + name);
+      //   }
+
+      //   var SayHi = function (name) {
+      //     console.log("Hi " + name);
+      //   };
+
+      //   const SayHi = (name) => {
+      //     console.log("Hi " + name);
+      //   };
+
+      //   SayHi("abcd");
+
+      //3. New Array Methods
+
+      var names = ["virat", "sachin", "rahul"];
+
+      //   function MyMap(names, fn) {
+      //     for (i = 0; i < names.length; i++) {
+      //       var name = names[i];
+      //       fn(name);
+      //     }
+      //   }
+
+      function Print(name) {
+        console.log("Hi " + name);
+      }
+
+      //   MyMap(names, Print);
+
+      names.map(Print);
+
+      //Filter like function will be covered in react js directly.
+
+      //4. Class Keyword Syntax : Already seen in 00demo.html today.
+      //5. Spread Operator : ... operator seen in 00demo.html today.
+      //6. Template Literal : `back tick` seen in 00demo.html today.
+    </script>
+  </body>
+</html>

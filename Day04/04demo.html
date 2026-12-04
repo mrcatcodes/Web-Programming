@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //window.setTimeout(KeepCounting, 5000);
+
+      window.setInterval(KeepCounting, 1000);
+
+      var counter = 0;
+      function KeepCounting() {
+        counter = counter + 1;
+        console.log(counter);
+      }
+    </script>
+  </body>
+</html>

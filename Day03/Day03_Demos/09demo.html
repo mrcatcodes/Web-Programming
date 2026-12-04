@@ -1,0 +1,122 @@
+<html>
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      //--------------------------------------------------
+      //1. Every JS function Returns
+      // - either value returned by you or undefined!
+      //--------------------------------------------------
+      //   function SayHi() {
+      //     console.log("Hi");
+      //     // return 1234;
+      //   }
+
+      //   var output = SayHi();
+      //   console.log(output);
+
+      //--------------------------------------------------
+      //2.variable can hold a function
+      // - function itself as an object internally
+
+      //   var SayHi = function () {
+      //     console.log("Hi");
+      //   };
+
+      //   debugger;
+      //   console.log(typeof SayHi);
+
+      //   SayHi();
+      //--------------------------------------------------
+
+      //--------------------------------------------------
+      //3.Hoisting
+
+      //My code assuming x is declared and defined.
+      //but to ensure the value of pi is defined - perform a check
+      //   if (pi != undefined) {
+      //     console.log(pi * 10 * 10);
+      //   } else {
+      //     console.log("pi is undefined");
+      //   }
+      //   var pi = 3.14;
+      //   console.log(pi * 10 * 10); // this calcualtion will work
+
+      //   console.log(x);
+      //   var x = 3.14;
+      //   console.log(x);
+
+      //above 3 lines are equal to below 4 lines:
+
+      //   var pi = undefined;
+      //   console.log(pi);
+      //   pi = 3.14;
+      //   console.log(x);
+
+      //--------------------------------------------------
+
+      //--------------------------------------------------
+      //4.Function can be passed as parameter to another function
+      ////important to understand Callback. Window Object,
+      ////XMLHTTPRequest, AJAX, In React - Axios
+      //--------------------------------------------------
+
+      //   function DoSomething(f1, f2) {
+      //     if (10 > 2) {
+      //       f1();
+      //     } else {
+      //       f2();
+      //     }
+      //   }
+
+      //   var OnSuccess = function () {
+      //     console.log("Great!");
+      //   };
+
+      //   var OnSuccess1 = function () {
+      //     console.log("Wow!");
+      //   };
+
+      //   var OnFailure = function () {
+      //     console.log("No so Great!");
+      //   };
+
+      //   DoSomething(OnSuccess, OnFailure);
+      //   DoSomething(OnSuccess1, OnFailure);
+
+      //--------------------------------------------------
+      //5. Function can be returned as return value
+      //important to understand REDUX
+      //--------------------------------------------------
+
+      function GetMeSomething(flag) {
+        var f1 = undefined;
+
+        if (flag) {
+          f1 = function () {
+            console.log("Hi");
+          };
+        } else {
+          f1 = function () {
+            console.log("Bye");
+          };
+        }
+
+        return f1;
+      }
+
+      //   var someFunction = GetMeSomething(true);
+      var someFunction = GetMeSomething(false);
+      someFunction();
+
+      //--------------------------------------------------
+      //6.
+      //--------------------------------------------------
+
+      //--------------------------------------------------
+      //7.
+      //--------------------------------------------------
+    </script>
+  </body>
+</html>

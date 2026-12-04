@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      debugger;
+      var helper = new XMLHttpRequest();
+      //   helper.readyState = 0
+      helper.onreadystatechange = () => {
+        //this function gets called.
+        //when ready state changes from 0 to 1
+        //when ready state changes from 1 to 2
+        //when ready state changes from 2 to 3
+        //when ready state changes from 3 to 4
+
+        console.log("Ready State Changed to " + helper.readyState);
+
+        if (helper.readyState == 4 && helper.status == 200) {
+          var productDataReceivedFromServerInString = helper.responseText;
+          var productDataConveretdInToJSONObject = JSON.parse(
+            productDataReceivedFromServerInString,
+          );
+
+          debugger;
+
+          var allProducts = productDataConveretdInToJSONObject.products;
+
+          for (i = 0; i < allProducts.length; i++) {
+            var product = allProducts[i];
+            console.log("Title = " + product.title);
+            console.log("Price = " + product.price);
+            console.log("Image = " + product.thumbnail);
+            console.log("--------------------------------");
+          }
+        }
+      };
+
+      //packet created : helper.readyState = 1
+      helper.open("GET", "https://dummyjson.com/products");
+
+      //packet sent over network : helper.readyState = 2
+      helper.send();
+
+      //if you are waiting for a reply from server :
+      //helper.readyState = 3
+
+      //once reply is received from server side
+      //helper.readyState = 4
+
+      //   helper.status = 200 means success
+      //   helper.status != 200 means failure
+    </script>
+  </body>
+</html>

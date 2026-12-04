@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+  </head>
+  <body>
+    <img id="myCar" src="car.png" />
+
+    <hr />
+    <input type="button" onclick="Start()" value="Start" />
+
+    <input type="button" onclick="Stop()" value="Stop" />
+
+    <script>
+      var leftCounter = 0;
+      var queueArray = new Array();
+
+      function Start() {
+        let queNo = setInterval(KeepMoving, 10);
+        queueArray.push(queNo);
+        console.log("New Queue Created with No = " + queNo);
+      }
+
+      function Stop() {
+        for (let i = 0; i < queueArray.length; i++) {
+          var queNo = queueArray[i];
+          console.log("Queue being destroyed is with No = " + queNo);
+          clearInterval(queNo);
+        }
+      }
+
+      function KeepMoving() {
+        var refTomyCar = document.getElementById("myCar");
+        leftCounter = leftCounter + 10;
+        refTomyCar.style.marginLeft = leftCounter + "px";
+      }
+    </script>
+  </body>
+</html>

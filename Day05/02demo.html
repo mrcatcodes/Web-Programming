@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Document</title>
+    <style>
+      .A {
+        background-color: aquamarine;
+        height: 300px;
+        width: 300px;
+      }
+
+      .B {
+        background-color: cadetblue;
+        height: 100px;
+        width: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <button>
+      <input type="text" value="ABC" />
+    </button> -->
+    <button onclick="Change()">Click Me</button>
+    <hr />
+    <div id="d1" name="majorcontainerDIV" class="A">DIV 1</div>
+    <hr />
+    <div id="d2" name="majorcontainerDIV" class="B">DIV 2</div>
+    <hr />
+    <div id="d3" name="minorcontainerDIV" class="A">DIV 3</div>
+    <hr />
+    <section id="s1" name="minorcontainerSection" class="B">Section 1</section>
+    <script>
+      function Change() {
+        // var refToDiv1 = document.getElementById("d1");
+        // refToDiv1.style.backgroundColor = "red";
+
+        // var arrOfElements = document.getElementsByClassName("B");
+        //var arrOfElements = document.getElementsByTagName("DIV");
+        var arrOfElements = document.getElementsByName("majorcontainerDIV");
+        for (let index = 0; index < arrOfElements.length; index++) {
+          let element = arrOfElements[index];
+          element.style.backgroundColor = "white";
+        }
+      }
+    </script>
+  </body>
+</html>
